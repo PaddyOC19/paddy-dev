@@ -1,6 +1,6 @@
 # paddy-dev — Portfolio Website
 
-A fast, dark-themed portfolio site built with React, Vite, and Tailwind CSS. Designed to help land remote / contract software engineering work: hero with a clear pitch, skills, projects, experience, and a direct contact CTA.
+A fast, editorial-style portfolio site built with React, Vite, and Tailwind CSS. Designed to help land remote / contract software engineering work: hero with a clear pitch, skills, projects with outcomes, experience, testimonials, and a contact section with the logistics recruiters actually ask about.
 
 ## Getting started
 
@@ -21,16 +21,23 @@ Edit that file to replace:
 - `profile` — your name, role, tagline, location, email, resume link, GitHub/LinkedIn URLs.
 - `about` — 2–3 short paragraphs about how you work.
 - `skills` — grouped skill tags (Languages, Backend, Frontend, Infra, Practices).
-- `projects` — your real projects: title, description, tags, live URL, repo URL. Aim for 3–5 with your strongest / most relevant work first.
+- `projects` — your real projects: title, description, **impact** (a one-line outcome/metric — this is what turns a project list into proof), tags, live URL, repo URL. Aim for 3–5 with your strongest / most relevant work first.
 - `experience` — work history with role, company, dates, and bullet points. Lead bullets with impact/metrics where possible.
 - `education` — degree, school, dates.
+- `testimonials` — 1–3 short quotes from a manager, client, or teammate. Delete the array (or leave it empty) if you don't have any yet — the section hides itself automatically.
+- `elsewhere` — optional links to writing, talks, or a notable open-source contribution. Leave `url` empty on entries you don't have; empty ones are skipped.
+- `logistics` — timezone, engagement model (hourly/fixed/full-time), and typical response time, shown near the contact form. This is the kind of detail that saves a back-and-forth email.
 - `contact` — the heading/blurb above the contact CTA.
 
 No other files need to change for a content update. Component files in `src/components/` control layout/styling only.
 
 ### Adding a resume
 
-Drop a PDF into `public/` (e.g. `public/resume.pdf`) and set `profile.resumeUrl` in `src/data.js` to `/resume.pdf`.
+Drop your real PDF at `public/resume.pdf` (the "Download résumé" button already points there via `profile.resumeUrl`). Until you do, that link 404s, so don't skip this one.
+
+### Social preview image
+
+`public/og-image.png` is what shows up when the link is shared on LinkedIn, Twitter, Slack, etc. It's a static 1200×630 image matching the site's design — regenerate it if you change the palette or headline copy (any screenshot tool works; just match those dimensions). Once the site is deployed, update the `og:image`, `og:url`, and `twitter:image` URLs in `index.html` — they currently point at a placeholder `https://yourdomain.com`.
 
 ### Swapping colors
 

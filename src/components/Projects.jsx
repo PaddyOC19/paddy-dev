@@ -19,6 +19,12 @@ export default function Projects() {
                 <h3 className="font-serif text-2xl">{p.title}</h3>
                 <p className="mt-2 text-ink/70 leading-relaxed max-w-2xl">{p.description}</p>
 
+                {p.impact && (
+                  <p className="mt-3 text-sm text-rust border-l-2 border-rust/40 pl-3">
+                    {p.impact}
+                  </p>
+                )}
+
                 <p className="mt-4 font-mono text-xs uppercase tracking-widest text-ink/50">
                   {p.tags.join(' / ')}
                 </p>

@@ -9,7 +9,7 @@ export const profile = {
   tagline: 'Backend-leaning full-stack engineer who ships reliable APIs and clean, maintainable systems.',
   location: 'Remote — open to contract & full-time',
   email: 'patrickoconnor19@gmail.com',
-  resumeUrl: '#', // TODO: link to a hosted PDF resume
+  resumeUrl: '/resume.pdf', // TODO: drop your real PDF at public/resume.pdf — see README
   social: {
     github: 'https://github.com/yourusername',
     linkedin: 'https://linkedin.com/in/yourusername',
@@ -51,7 +51,8 @@ export const projects = [
   {
     title: 'Project One — Replace with a real project name',
     description:
-      'One or two sentences on the problem this solved and the impact it had. Mention scale or metrics if you have them (e.g. "handles 10k req/min", "cut deploy time by 80%").',
+      'One or two sentences on the problem this solved. What was the situation, what did you decide, and why?',
+    impact: 'Replace with the outcome — e.g. "Cut p95 latency 40%" or "Now handles 10k req/min in production."',
     tags: ['Node.js', 'PostgreSQL', 'AWS', 'Docker'],
     liveUrl: '',
     codeUrl: 'https://github.com/yourusername/project-one',
@@ -61,6 +62,7 @@ export const projects = [
     title: 'Project Two — Replace with a real project name',
     description:
       'What you built, the stack, and why it mattered. Focus on decisions you made and trade-offs you navigated, not just a feature list.',
+    impact: 'Replace with the outcome — a metric, a launch, or a concrete "before vs after."',
     tags: ['React', 'TypeScript', 'GraphQL'],
     liveUrl: '',
     codeUrl: 'https://github.com/yourusername/project-two',
@@ -70,6 +72,7 @@ export const projects = [
     title: 'Project Three — Replace with a real project name',
     description:
       'A smaller or side project — open source contribution, CLI tool, automation script — that shows range or initiative.',
+    impact: '',
     tags: ['Python', 'CLI'],
     liveUrl: '',
     codeUrl: 'https://github.com/yourusername/project-three',
@@ -105,6 +108,34 @@ export const education = {
   degree: 'B.S. Computer Science — Replace with your degree/school',
   school: 'University Name',
   period: '2017 — 2021',
+}
+
+export const testimonials = [
+  {
+    quote:
+      'Replace with a real line from a manager, client, or teammate — ideally about impact or how you work, not just "great engineer."',
+    name: 'Full Name',
+    role: 'Their Role, Company',
+  },
+  {
+    quote:
+      'A second quote from a different working relationship (e.g. a client if the first is a manager) shows range.',
+    name: 'Full Name',
+    role: 'Their Role, Company',
+  },
+]
+
+export const elsewhere = [
+  // Optional: writing, talks, or notable open-source contributions.
+  // Delete entries you don't have; this list is skipped if empty.
+  { label: 'Writing', url: '' }, // e.g. a blog or dev.to profile
+  { label: 'Notable OSS contribution', url: '' }, // e.g. a merged PR to a project people know
+]
+
+export const logistics = {
+  timezone: 'GMT — flexible overlap with US & EU hours',
+  engagement: ['Contract (hourly)', 'Contract (fixed-scope)', 'Full-time'],
+  responseTime: 'Usually replies within 24 hours',
 }
 
 export const contact = {
