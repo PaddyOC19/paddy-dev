@@ -1,49 +1,41 @@
 import SectionHeading from './SectionHeading'
 import { projects } from '../data'
-import { ArrowUpRightIcon, GithubIcon } from './Icons'
 
 export default function Projects() {
   return (
-    <section id="projects" className="section px-6 py-24 border-t border-white/5">
+    <section id="projects" className="section px-6 py-20 border-t border-ink/15">
       <div className="mx-auto max-w-4xl">
-        <SectionHeading eyebrow="Projects" title="Things I’ve built" />
+        <SectionHeading index="03" title="Projects" />
 
-        <div className="grid gap-6">
-          {projects.map((p) => (
+        <div>
+          {projects.map((p, i) => (
             <article
               key={p.title}
-              className="group rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 hover:border-accent/30 transition-colors"
+              className={`py-8 grid gap-3 sm:grid-cols-[3rem_1fr] ${i !== 0 ? 'border-t border-ink/10' : ''}`}
             >
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-xl font-semibold text-slate-100 group-hover:text-accent transition-colors">
-                  {p.title}
-                </h3>
-                <div className="flex items-center gap-3 shrink-0 text-slate-400">
+              <span className="font-mono text-sm text-ink/40">{String(i + 1).padStart(2, '0')}</span>
+
+              <div>
+                <h3 className="font-serif text-2xl">{p.title}</h3>
+                <p className="mt-2 text-ink/70 leading-relaxed max-w-2xl">{p.description}</p>
+
+                <p className="mt-4 font-mono text-xs uppercase tracking-widest text-ink/50">
+                  {p.tags.join(' / ')}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest">
                   {p.liveUrl && (
-                    <a href={p.liveUrl} target="_blank" rel="noreferrer" aria-label="Live site" className="hover:text-accent transition-colors">
-                      <ArrowUpRightIcon className="h-5 w-5" />
+                    <a href={p.liveUrl} target="_blank" rel="noreferrer" className="underline-link pb-0.5">
+                      Live ↗
                     </a>
                   )}
                   {p.codeUrl && (
-                    <a href={p.codeUrl} target="_blank" rel="noreferrer" aria-label="Source code" className="hover:text-accent transition-colors">
-                      <GithubIcon className="h-5 w-5" />
+                    <a href={p.codeUrl} target="_blank" rel="noreferrer" className="underline-link pb-0.5">
+                      Source ↗
                     </a>
                   )}
                 </div>
               </div>
-
-              <p className="mt-3 text-slate-400 leading-relaxed">{p.description}</p>
-
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {p.tags.map((t) => (
-                  <li
-                    key={t}
-                    className="rounded-full border border-white/10 px-3 py-1 text-xs font-mono text-slate-400"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
             </article>
           ))}
         </div>

@@ -22,19 +22,19 @@ export default function Nav() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors ${
-        scrolled ? 'bg-slate-950/80 backdrop-blur border-b border-white/5' : 'bg-transparent'
+      className={`fixed top-0 inset-x-0 z-50 border-b transition-colors ${
+        scrolled ? 'bg-paper/95 backdrop-blur border-ink/15' : 'border-transparent'
       }`}
     >
-      <nav className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
-        <a href="#top" className="font-mono text-sm font-semibold text-slate-100">
-          {profile.name.split(' ')[0]}<span className="text-accent">.</span>dev
+      <nav className="mx-auto max-w-4xl px-6 h-16 flex items-center justify-between">
+        <a href="#top" className="font-serif text-lg italic tracking-tight">
+          {profile.name}
         </a>
 
-        <ul className="hidden md:flex items-center gap-8 text-sm text-slate-300">
+        <ul className="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-wide">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="hover:text-accent transition-colors">
+              <a href={l.href} className="underline-link pb-0.5">
                 {l.label}
               </a>
             </li>
@@ -43,23 +43,19 @@ export default function Nav() {
 
         <a
           href="#contact"
-          className="hidden md:inline-flex items-center rounded-full border border-accent/40 px-4 py-1.5 text-sm text-accent hover:bg-accent/10 transition-colors"
+          className="hidden md:inline-flex items-center border border-ink px-4 py-1.5 font-mono text-xs uppercase tracking-wide hover:bg-ink hover:text-paper transition-colors"
         >
-          Hire me
+          Get in touch
         </a>
 
-        <button
-          className="md:hidden text-slate-200"
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-        >
+        <button className="md:hidden text-ink" aria-label="Toggle menu" onClick={() => setOpen((v) => !v)}>
           {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
         </button>
       </nav>
 
       {open && (
-        <div className="md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur">
-          <ul className="flex flex-col px-6 py-4 gap-4 text-slate-200">
+        <div className="md:hidden border-t border-ink/15 bg-paper">
+          <ul className="flex flex-col px-6 py-4 gap-4 font-mono text-sm uppercase tracking-wide">
             {links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} onClick={() => setOpen(false)} className="block py-1">
@@ -68,8 +64,8 @@ export default function Nav() {
               </li>
             ))}
             <li>
-              <a href="#contact" onClick={() => setOpen(false)} className="text-accent">
-                Hire me
+              <a href="#contact" onClick={() => setOpen(false)} className="text-rust">
+                Get in touch
               </a>
             </li>
           </ul>

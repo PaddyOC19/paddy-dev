@@ -34,7 +34,7 @@ Drop a PDF into `public/` (e.g. `public/resume.pdf`) and set `profile.resumeUrl`
 
 ### Swapping colors
 
-The accent color (cyan) is defined in `tailwind.config.js` under `theme.extend.colors.accent`. Change the hex values there to re-theme the whole site.
+The palette (`paper`, `ink`, `rust`) is defined in `tailwind.config.js` under `theme.extend.colors`. Change the hex values there to re-theme the whole site. The design leans on a warm paper background, near-black ink text, and a single oxblood/rust accent — swap `rust` for your own accent color and keep `paper`/`ink` as a high-contrast pair for best results.
 
 ## Deploying
 

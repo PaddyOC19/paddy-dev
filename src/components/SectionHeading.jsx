@@ -1,8 +1,8 @@
-export default function SectionHeading({ eyebrow, title }) {
+export default function SectionHeading({ index, title }) {
   return (
-    <div className="mb-12">
-      <p className="font-mono text-xs uppercase tracking-widest text-accent mb-2">{eyebrow}</p>
-      <h2 className="text-3xl sm:text-4xl font-bold text-slate-50">{title}</h2>
+    <div className="mb-12 flex items-baseline gap-4">
+      <span className="font-mono text-sm text-rust">{index}</span>
+      <h2 className="font-serif text-3xl sm:text-4xl">{title}</h2>
     </div>
   )
 }
