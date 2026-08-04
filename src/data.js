@@ -49,13 +49,13 @@ export const skills = [
 
 export const projects = [
   {
-    title: 'Project One — Replace with a real project name',
+    title: 'Status Monitor',
     description:
-      'One or two sentences on the problem this solved. What was the situation, what did you decide, and why?',
-    impact: 'Replace with the outcome — e.g. "Cut p95 latency 40%" or "Now handles 10k req/min in production."',
-    tags: ['Node.js', 'PostgreSQL', 'AWS', 'Docker'],
-    liveUrl: '',
-    codeUrl: 'https://github.com/yourusername/project-one',
+      'A self-hosted uptime monitor: BullMQ schedules per-endpoint health checks, Postgres stores response-time history, and status transitions trigger alerts and a public status page — built to show job scheduling and time-series data modeling, not just CRUD.',
+    impact: 'TODO once deployed — e.g. "Monitoring N endpoints with zero missed incidents since launch."',
+    tags: ['Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'React'],
+    liveUrl: '', // TODO: deploy (see status-monitor/README.md) and link the public status page here
+    codeUrl: 'https://github.com/yourusername/paddy-dev/tree/main/status-monitor',
     featured: true,
   },
   {
