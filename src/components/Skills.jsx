@@ -5,7 +5,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section px-6 py-20 border-t border-ink/15">
       <div className="mx-auto max-w-4xl">
-        <SectionHeading index="02" title="Skills" />
+        <SectionHeading index="02" title="Capabilities" />
 
         <dl>
           {skills.map((group, i) => (

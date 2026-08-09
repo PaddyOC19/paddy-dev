@@ -2,53 +2,89 @@ import { profile } from '../data'
 import { GithubIcon, LinkedinIcon, MailIcon } from './Icons'
 
 export default function Hero() {
+  const proofPoints = [
+    'Built PitchUp from scratch',
+    'BT Group engineering background',
+    'Backend systems, APIs, and product delivery',
+  ]
+
   return (
-    <section id="top" className="section px-6 pt-36 pb-20">
-      <div className="mx-auto max-w-4xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-rust mb-6">
-          ▸ {profile.availability}
-        </p>
+    <section id="top" className="section px-6 pt-28 pb-20 sm:pt-36">
+      <div className="mx-auto max-w-5xl">
+        <div className="hero-shell">
+          <div className="hero-orb hero-orb-rust" aria-hidden="true" />
+          <div className="hero-orb hero-orb-blue" aria-hidden="true" />
 
-        <h1 className="font-serif text-5xl sm:text-7xl leading-[1.05] tracking-tight">
-          {profile.name}
-        </h1>
-        <p className="mt-3 font-serif italic text-2xl sm:text-3xl text-ink/70">
-          {profile.role}
-        </p>
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <div className="hero-badge-row">
+                <p className="hero-availability">▸ {profile.availability}</p>
+                <p className="hero-location">{profile.location}</p>
+              </div>
 
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/80 border-l-2 border-ink/20 pl-5">
-          {profile.tagline}
-        </p>
+              <div className="hero-mark" aria-hidden="true">
+                <span>PO</span>
+              </div>
 
-        <p className="mt-4 font-mono text-xs uppercase tracking-widest text-ink/50">
-          {profile.location}
-        </p>
+              <h1 className="hero-heading">
+                {profile.name}
+                <span>{profile.role}</span>
+              </h1>
 
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 border border-ink px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-ink hover:text-paper transition-colors"
-          >
-            View my work
-          </a>
-          <a
-            href={profile.resumeUrl}
-            className="inline-flex items-center gap-2 px-6 py-3 font-mono text-xs uppercase tracking-widest underline-link"
-          >
-            Download résumé
-          </a>
-        </div>
+              <p className="hero-tagline">{profile.tagline}</p>
 
-        <div className="mt-12 flex items-center gap-5 text-ink/60">
-          <a href={profile.social.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-rust transition-colors">
-            <GithubIcon className="h-5 w-5" />
-          </a>
-          <a href={profile.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-rust transition-colors">
-            <LinkedinIcon className="h-5 w-5" />
-          </a>
-          <a href={`mailto:${profile.email}`} aria-label="Email" className="hover:text-rust transition-colors">
-            <MailIcon className="h-5 w-5" />
-          </a>
+              <div className="hero-actions">
+                <a href="#projects" className="hero-button hero-button-primary">
+                  View selected work
+                </a>
+                <a href={profile.resumeUrl} className="hero-button hero-button-secondary">
+                  Download résumé
+                </a>
+              </div>
+
+              <div className="hero-socials">
+                <a
+                  href={profile.social.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="hero-social-link"
+                >
+                  <GithubIcon className="h-5 w-5" />
+                </a>
+                <a
+                  href={profile.social.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="hero-social-link"
+                >
+                  <LinkedinIcon className="h-5 w-5" />
+                </a>
+                <a
+                  href={`mailto:${profile.email}`}
+                  aria-label="Email"
+                  className="hero-social-link"
+                >
+                  <MailIcon className="h-5 w-5" />
+                </a>
+              </div>
+            </div>
+
+            <aside className="hero-proof-panel">
+              <p className="hero-proof-label">What makes me useful</p>
+              <ul className="hero-proof-list">
+                {proofPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <div className="hero-proof-divider" />
+              <p className="hero-proof-note">
+                Best fit for founders and teams that need strong backend thinking, clear
+                execution, and someone comfortable owning the hard parts of a product build.
+              </p>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
